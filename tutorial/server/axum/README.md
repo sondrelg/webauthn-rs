@@ -1,7 +1,15 @@
 # Axum Server
 
-This demonstrates using Axum as the backend.
+This demonstrates using Axum as the backend. Run the server with:
 
-By default, it serves the Javascript front-end.
+```bash
+cargo r -- --features javascript
+```
 
-If you want to use the WASM frontend instead, change the features in Cargo.toml.
+or 
+
+```bash
+cargo r -- --features wasm
+```
+
+Then open `http://localhost:8080/register` in your browser.

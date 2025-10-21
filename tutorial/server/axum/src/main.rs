@@ -47,9 +47,9 @@ async fn main() {
 
     // build our application with a route
     let app = Router::new()
-        .route("/register_start/:username", post(start_register))
+        .route("/register_start/{username}", post(start_register))
         .route("/register_finish", post(finish_register))
-        .route("/login_start/:username", post(start_authentication))
+        .route("/login_start/{username}", post(start_authentication))
         .route("/login_finish", post(finish_authentication))
         .layer(Extension(app_state))
         .layer(
@@ -69,12 +69,13 @@ async fn main() {
     #[cfg(feature = "wasm")]
     let app = Router::new()
         .merge(app)
-        .nest_service("/", tower_http::services::ServeDir::new("assets/wasm"));
+        .
+        .nest_service("/register", tower_http::services::ServeDir::new("assets/wasm"));
 
     #[cfg(feature = "javascript")]
     let app = Router::new()
         .merge(app)
-        .nest_service("/", tower_http::services::ServeDir::new("assets/js"));
+        .nest_service("/register", tower_http::services::ServeDir::new("assets/js"));
 
     // run our app with hyper
     // `axum::Server` is a re-export of `hyper::Server`
